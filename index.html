@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>أكاديمية اتكلم عربي | تحفيظ القرآن وتعليم اللغة العربية</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='45' font-family='Arial' font-size='28' fill='%23333' text-anchor='middle' font-weight='bold'%3Eاتكلم%3C/text%3E%3Ctext x='50' y='75' font-family='Arial' font-size='30' fill='%232E7D32' text-anchor='middle' font-weight='bold'%3Eعربي%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Tajawal", sans-serif;
+        transition: all 0.3s ease;
+        direction: rtl;
+      }
+
+      body.light-mode {
+        --bg-primary: #f0f4f8;
+        --bg-secondary: #ffffff;
+        --text-primary: #1a1a2e;
+        --text-secondary: #4a5568;
+        --card-bg: #ffffff;
+        --border-color: #e2e8f0;
+        --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        --nav-bg: #ffffff;
+        --footer-bg: #1e3a5f;
+        --footer-text: #e2e8f0;
+      }
+
+      body.dark-mode {
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --card-bg: #1e293b;
+        --border-color: #334155;
+        --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        --nav-bg: #0f172a;
+        --footer-bg: #020617;
+        --footer-text: #94a3b8;
+      }
+
+      body {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+      }
+
+      .navbar {
+        background: var(--nav-bg);
+        box-shadow: var(--shadow);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        padding: 1rem 5%;
+        transition: all 0.3s;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #2e7d32;
+      }
+
+      .logo span {
+        color: var(--text-primary);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #2e7d32;
+      }
+
+      .theme-toggle {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 50px;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .menu-icon {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      section {
+        padding: 100px 5% 60px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          rgba(46, 125, 50, 0.1),
+          rgba(0, 0, 0, 0.05)
+        );
+        border-radius: 0 0 50px 50px;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        color: #2e7d32;
+      }
+
+      .services-grid,
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .service-card {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border-color);
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-card i {
+        font-size: 3rem;
+        color: #2e7d32;
+        margin-bottom: 1rem;
+      }
+
+      /* مستوى الاختيار */
+      .level-selector {
+        background: var(--card-bg);
+        border-radius: 30px;
+        padding: 2rem;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .level-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin: 1.5rem 0;
+      }
+
+      .level-btn {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .level-btn.easy {
+        background: #4caf50;
+        color: white;
+      }
+      .level-btn.medium {
+        background: #ff9800;
+        color: white;
+      }
+      .level-btn.hard {
+        background: #f44336;
+        color: white;
+      }
+      .level-btn.active {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 3px var(--text-primary);
+      }
+      .level-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .start-quiz-btn {
+        background: #2e7d32;
+        color: white;
+        padding: 1rem 2.5rem;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 1rem;
+      }
+
+      .quiz-container {
+        background: var(--card-bg);
+        border-radius: 30px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border-color);
+        display: none;
+      }
+
+      .quiz-container.active {
+        display: block;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 12px;
+        background: var(--border-color);
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 1rem 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: #2e7d32;
+        transition: width 0.3s;
+        border-radius: 10px;
+      }
+
+      .question-text {
+        font-size: 1.2rem;
+        margin: 1.5rem 0;
+        font-weight: 500;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin: 1.5rem 0;
+      }
+
+      .option {
+        background: var(--bg-primary);
+        padding: 1rem;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        border: 1px solid var(--border-color);
+      }
+
+      .option:hover {
+        transform: scale(1.02);
+      }
+
+      .option.correct-highlight {
+        background: #4caf50 !important;
+        color: white;
+        border-color: #2e7d32;
+      }
+
+      .option.wrong-highlight {
+        background: #f44336 !important;
+        color: white;
+        border-color: #d32f2f;
+      }
+
+      .option.disabled-option {
+        pointer-events: none;
+        opacity: 0.8;
+      }
+
+      .quiz-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+      }
+
+      .btn {
+        background: #2e7d32;
+        color: white;
+        border: none;
+        padding: 0.8rem 1.8rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1rem;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #1b5e20;
+        transform: scale(1.05);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .result {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 15px;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 1rem;
+        resize: none;
+      }
+
+      footer {
+        background: var(--footer-bg);
+        color: var(--footer-text);
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+      }
+
+      /* ========== أسلوب قسم الأذكار ========== */
+      .azkar-categories {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+      }
+
+      .azkar-category-btn {
+        padding: 0.8rem 1.5rem;
+        border: 2px solid #2e7d32;
+        background: transparent;
+        color: #2e7d32;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        font-family: "Tajawal", sans-serif;
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+
+      .azkar-category-btn:hover,
+      .azkar-category-btn.active {
+        background: #2e7d32;
+        color: white;
+      }
+
+      .azkar-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .azkar-card {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border-color);
+        transition: all 0.3s;
+      }
+
+      .azkar-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .azkar-text {
+        font-size: 1.3rem;
+        line-height: 2;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        text-align: justify;
+      }
+
+      .azkar-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .azkar-badge {
+        background: #2e7d32;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: bold;
+      }
+
+      .azkar-count {
+        background: #ff9800;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: bold;
+      }
+
+      .azkar-reference {
+        background: #2196f3;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: bold;
+      }
+
+      .azkar-benefit {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-top: 0.8rem;
+        font-style: italic;
+      }
+
+      .azkar-loading {
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-secondary);
+      }
+
+      .azkar-error {
+        text-align: center;
+        padding: 2rem;
+        color: #f44336;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          text-align: center;
+          padding: 1rem 0;
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .menu-icon {
+          display: block;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .section-title {
+          font-size: 1.5rem;
+        }
+        .azkar-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="light-mode">
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">أكاديمية <span>اتكلم عربي</span></div>
+        <div class="menu-icon" id="menuIcon">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#azkar">الأذكار</a></li>
+          <li><a href="#quiz">المسابقات</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <div class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <i class="fas fa-moon"></i>
+        </div>
+      </div>
+    </nav>
+
+    <section id="home" class="hero">
+      <div>
+        <h1>أكاديمية اتكلم عربي</h1>
+        <p>
+          تحفيظ القرآن • تعلم اللغة العربية • القراءة والكتابة • النحو والإملاء
+          • اللغة الإنجليزية • الحساب
+        </p>
+        <p style="margin-top: 1rem">للكبار والصغار - تعلم ممتع وتفاعلي</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">من نحن</h2>
+      <div class="about-grid">
+        <div class="service-card">
+          <i class="fas fa-quran"></i>
+          <h3>رؤيتنا</h3>
+          <p>تخريج جيل متقن للغة العربية وحافظ لكتاب الله</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-chalkboard-user"></i>
+          <h3>رسالتنا</h3>
+          <p>تقديم تعليم متميز في تحفيظ القرآن واللغة العربية</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-users"></i>
+          <h3>قيمنا</h3>
+          <p>الجودة • الإتقان • الإبداع • العطاء</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">خدماتنا</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-quran"></i>
+          <h3>تحفيظ القرآن</h3>
+          <p>للكبار والصغار بطرق حديثة</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-language"></i>
+          <h3>تعلم العربية</h3>
+          <p>قراءة - كتابة - نطق</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-book"></i>
+          <h3>القراءة والكتابة</h3>
+          <p>تأسيس سليم للغة</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-pen-fancy"></i>
+          <h3>النحو والإملاء</h3>
+          <p>قواعد اللغة العربية</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>الحساب</h3>
+          <p>رياضيات ممتعة</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-globe"></i>
+          <h3>اللغة الإنجليزية</h3>
+          <p>للعرب بأسلوب مبسط</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== قسم الأذكار الجديد ========== -->
+    <section id="azkar">
+      <h2 class="section-title">📿 الأذكار اليومية</h2>
+      <p
+        style="
+          text-align: center;
+          color: var(--text-secondary);
+          margin-bottom: 2rem;
+        "
+      >
+        قال تعالى: ﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا
+        تَكْفُرُونِ﴾
+      </p>
+
+      <div class="azkar-categories" id="azkarCategories">
+        <button class="azkar-category-btn active" data-category="dailyAdkar">
+          ☀️ أذكار الصباح والمساء
+        </button>
+        <button class="azkar-category-btn" data-category="postSalaah">
+          🤲 أذكار بعد الصلاة
+        </button>
+      </div>
+
+      <div id="azkarLoading" class="azkar-loading">
+        <i class="fas fa-spinner fa-spin"></i> جاري تحميل الأذكار...
+      </div>
+      <div id="azkarError" class="azkar-error" style="display: none"></div>
+      <div class="azkar-grid" id="azkarContainer"></div>
+    </section>
+
+    <section id="quiz">
+      <h2 class="section-title">المسابقات الدينية</h2>
+
+      <!-- اختيار المستوى -->
+      <div class="level-selector" id="levelSelector">
+        <h3>اختر مستوى المسابقة</h3>
+        <div class="level-buttons">
+          <button class="level-btn easy active" data-level="easy">
+            <i class="fa-regular fa-face-laugh"></i> سهل - للأطفال
+          </button>
+          <button class="level-btn medium" data-level="medium">
+            <i class="fa-solid fa-star"></i> متوسط - للشباب
+          </button>
+          <button class="level-btn hard" data-level="hard">
+            <i class="fa-solid fa-fire"></i> صعب - للكبار
+          </button>
+        </div>
+        <button class="start-quiz-btn" id="startQuizBtn">
+          <i class="fa-solid fa-rocket"></i> انتقل للمسابقة
+        </button>
+      </div>
+
+      <!-- حاوية المسابقة -->
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-header">
+          <h3 id="quizTitle">مسابقة القرآن الكريم</h3>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="quizProgress"></div>
+        </div>
+        <div id="quizQuestion" class="question-text"></div>
+        <div class="options" id="quizOptions"></div>
+        <div class="quiz-footer">
+          <span id="quizCounter">السؤال 1 / 10</span>
+          <button class="btn" id="quizNext">التالي</button>
+        </div>
+        <div id="quizResult" class="result"></div>
+        <button
+          class="btn"
+          id="quizReset"
+          style="background: #666; margin-top: 1rem"
+        >
+          <i class="fa-solid fa-arrow-rotate-left"></i> إعادة المسابقة
+        </button>
+        <button
+          class="btn"
+          id="backToLevels"
+          style="background: #2196f3; margin-top: 1rem; margin-right: 1rem"
+        >
+          <i class="fa-solid fa-code-compare"></i> اختيار مستوى آخر
+        </button>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">تواصل معنا</h2>
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <input type="text" placeholder="الاسم الكامل" required />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="البريد الإلكتروني" required />
+          </div>
+          <div class="form-group">
+            <textarea rows="5" placeholder="رسالتك"></textarea>
+          </div>
+          <button type="submit" class="btn">إرسال</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2024 أكاديمية اتكلم عربي - جميع الحقوق محفوظة</p>
+      <p>تحفيظ القرآن • تعلم العربية • الحساب • الإنجليزية</p>
+    </footer>
+    <script src="azkar-data.js"></script>
+    <script>
+      // ==================== نظام الأذكار (محلي - يعمل مباشرة) ====================
+      let currentAzkarCategory = "أذكار الصباح";
+
+      // أسماء الأقسام المتاحة
+      const azkarCategories = [
+        { key: "أذكار الصباح", label: " أذكار الصباح", icon: "fa-sun" },
+        { key: "أذكار المساء", label: " أذكار المساء", icon: "fa-moon" },
+        {
+          key: "أذكار بعد السلام من الصلاة المفروضة",
+          label: " أذكار بعد الصلاة",
+          icon: "fa-mosque",
+        },
+         { key: "أذكار الطعام", label: " أذكار الطعام", icon: "fa-utensils" },
+          { key: "أذكار النوم", label: " أذكار النوم", icon: " fa-bed" }
+      ];
+
+      // عناصر DOM للأذكار
+      const azkarContainer = document.getElementById("azkarContainer");
+      const azkarCategoriesDiv = document.getElementById("azkarCategories");
+      const azkarLoading = document.getElementById("azkarLoading");
+      const azkarError = document.getElementById("azkarError");
+
+      // إخفاء اللودر والخطأ فوراً
+      if (azkarLoading) azkarLoading.style.display = "none";
+      if (azkarError) azkarError.style.display = "none";
+
+      // بناء أزرار الفئات
+      function buildCategoryButtons() {
+        if (!azkarCategoriesDiv) return;
+        azkarCategoriesDiv.innerHTML = "";
+        azkarCategories.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.className = "azkar-category-btn";
+          btn.innerHTML = `<i class="fas ${cat.icon}"></i> ${cat.label}`;
+          if (cat.key === currentAzkarCategory) {
+            btn.classList.add("active");
+          }
+          btn.addEventListener("click", () => {
+            currentAzkarCategory = cat.key;
+            document
+              .querySelectorAll(".azkar-category-btn")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            displayAzkar(currentAzkarCategory);
+          });
+          azkarCategoriesDiv.appendChild(btn);
+        });
+      }
+
+      // عرض الأذكار
+      function displayAzkar(category) {
+        if (!azkarContainer) return;
+        azkarContainer.innerHTML = "";
+
+        const data = azkarData[category];
+
+        if (!data || data.length === 0) {
+          azkarContainer.innerHTML = `
+        <div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">
+          لا توجد أذكار متاحة حالياً في هذا القسم
+        </div>
+      `;
+          return;
+        }
+
+        data.forEach((zekr) => {
+          // تخطي العناصر الفارغة أو عناصر stop
+          if (
+            !zekr.content ||
+            zekr.category === "stop" ||
+            zekr.content.trim() === ""
+          ) {
+            return;
+          }
+
+          const card = document.createElement("div");
+          card.className = "azkar-card";
+
+          card.innerHTML = `
+        <div class="azkar-text">${zekr.content.replace(/\n/g, "<br>")}</div>
+        <div class="azkar-meta">
+          ${zekr.category ? `<span class="azkar-badge">📂 ${zekr.category}</span>` : ""}
+          ${zekr.count && zekr.count !== "stop" ? `<span class="azkar-count">🔁 يكرر: ${zekr.count} مرة</span>` : ""}
+          ${zekr.reference && zekr.reference !== "stop" ? `<span class="azkar-reference">📚 ${zekr.reference}</span>` : ""}
+        </div>
+        ${zekr.description && zekr.description !== "stop" ? `<div class="azkar-benefit">💡 ${zekr.description}</div>` : ""}
+      `;
+
+          azkarContainer.appendChild(card);
+        });
+      }
+
+      // عرض الأذكار فوراً عند تحميل الصفحة
+      buildCategoryButtons();
+      displayAzkar("أذكار الصباح");
+
+      // ==================== الأسئلة حسب المستوى ====================
+      const questionsByLevel = {
+        easy: [
+          {
+            text: "ما هي أول سورة في القرآن؟",
+            options: ["الفاتحة", "البقرة", "الإخلاص", "الناس"],
+            correct: 0,
+          },
+          {
+            text: "كم عدد السور في القرآن؟",
+            options: ["110", "114", "120", "100"],
+            correct: 1,
+          },
+          {
+            text: "ما هي السورة التي تسمى 'قل هو الله أحد'؟",
+            options: ["الفلق", "الناس", "الإخلاص", "الكوثر"],
+            correct: 2,
+          },
+          {
+            text: "من هو رسول الله؟",
+            options: ["محمد", "موسى", "عيسى", "إبراهيم"],
+            correct: 0,
+          },
+          {
+            text: "ما اسم والد النبي محمد؟",
+            options: ["عبد الله", "أبو طالب", "عبد المطلب", "أبو لهب"],
+            correct: 0,
+          },
+          {
+            text: "ما هي السورة التي تبدأ بـ 'الحمد لله'؟",
+            options: ["الإخلاص", "الفاتحة", "الناس", "الفلق"],
+            correct: 1,
+          },
+          {
+            text: "كم عدد أجزاء القرآن؟",
+            options: ["20", "25", "30", "35"],
+            correct: 2,
+          },
+          {
+            text: "أطول سورة في القرآن هي؟",
+            options: ["آل عمران", "البقرة", "النساء", "المائدة"],
+            correct: 1,
+          },
+          {
+            text: "ما هي أول كلمة نزلت من القرآن؟",
+            options: ["الحمد", "بسم", "اقرأ", "قل"],
+            correct: 2,
+          },
+          {
+            text: "من هو أول الخلفاء الراشدين؟",
+            options: ["عمر", "عثمان", "علي", "أبو بكر"],
+            correct: 3,
+          },
+        ],
+        medium: [
+          {
+            text: "ما هي السورة التي ليس فيها بسم الله الرحمن الرحيم؟",
+            options: ["الفاتحة", "التوبة", "الإخلاص", "الفلق"],
+            correct: 1,
+          },
+          {
+            text: "كم سجدة تلاوة في القرآن؟",
+            options: ["12", "14", "15", "10"],
+            correct: 2,
+          },
+          {
+            text: "ما هي أعظم آية في القرآن؟",
+            options: ["آية الكرسي", "آية النور", "آية الدين", "آية الميراث"],
+            correct: 0,
+          },
+          {
+            text: "ما معنى اسم الله 'الرحمن'؟",
+            options: ["الشديد العقاب", "الواسع الرحمة", "الغفور", "العزيز"],
+            correct: 1,
+          },
+          {
+            text: "من هو كاتب الوحي الذي لقب بترجمان القرآن؟",
+            options: [
+              "علي بن أبي طالب",
+              "عبد الله بن عباس",
+              "زيد بن ثابت",
+              "عبد الله بن مسعود",
+            ],
+            correct: 1,
+          },
+          {
+            text: "ما هي السورة التي تسمى 'عروس القرآن'؟",
+            options: ["الرحمن", "يس", "الواقعة", "الملك"],
+            correct: 0,
+          },
+          {
+            text: "أين نزلت سورة الفاتحة؟",
+            options: ["المدينة", "مكة", "الطائف", "بدر"],
+            correct: 1,
+          },
+          {
+            text: "ما هو اسم جبريل عليه السلام في القرآن؟",
+            options: ["الروح الأمين", "ميكائيل", "عزرائيل", "إسرافيل"],
+            correct: 0,
+          },
+          {
+            text: "كم مرة ذكر اسم 'محمد' في القرآن؟",
+            options: ["3", "4", "5", "6"],
+            correct: 1,
+          },
+          {
+            text: "ما هي السورة التي تسمى 'قلب القرآن'؟",
+            options: ["الفاتحة", "يس", "الملك", "الواقعة"],
+            correct: 1,
+          },
+        ],
+        hard: [
+          {
+            text: "ما معنى 'الصمد' في سورة الإخلاص؟",
+            options: [
+              "الذي لا يحتاج لأحد",
+              "الذي يصمد أمام الأعداء",
+              "الذي لا يأكل",
+              "الذي لا يشرب",
+            ],
+            correct: 0,
+          },
+          {
+            text: "ما تفسير 'الضالين' في الفاتحة؟",
+            options: [
+              "الذين ضلوا عن الحق",
+              "الذين ضلوا الطريق",
+              "النصارى",
+              "اليهود",
+            ],
+            correct: 2,
+          },
+          {
+            text: "ما هي 'السبع المثاني'؟",
+            options: ["الفاتحة", "البقرة", "آل عمران", "يس"],
+            correct: 0,
+          },
+          {
+            text: "ما معنى 'الغساق' في سورة ص؟",
+            options: [
+              "ما يسيل من صديد أهل النار",
+              "الطعام الفاسد",
+              "الشراب الساخن",
+              "الظلام",
+            ],
+            correct: 0,
+          },
+          {
+            text: "ما هي 'الغرانيق' في قصة سورة النجم؟",
+            options: ["أصنام", "ملائكة", "أنهار", "جبال"],
+            correct: 0,
+          },
+          {
+            text: "تفسير 'وأنذر عشيرتك الأقربين' نزلت في؟",
+            options: [
+              "دعوة قريش",
+              "دعوة أهل مكة",
+              "دعوة بني هاشم",
+              "دعوة العرب",
+            ],
+            correct: 2,
+          },
+          {
+            text: "ما معنى 'الرهبان' في سورة المائدة؟",
+            options: ["عباد المسيح", "كهنة اليهود", "علماء المسلمين", "الزهاد"],
+            correct: 0,
+          },
+          {
+            text: "تفسير 'كلا إن كتاب الفجار لفي سجين' سجين هي؟",
+            options: [
+              "مكان تحت الأرض",
+              "سجن في جهنم",
+              "كتاب مرقوم",
+              "واد في جهنم",
+            ],
+            correct: 3,
+          },
+          {
+            text: "ما معنى 'الروح' في القرآن؟",
+            options: ["جبريل", "القرآن", "الروح القدس", "كل ما سبق"],
+            correct: 3,
+          },
+          {
+            text: "ما هي السورة التي ليس فيها 'بسم الله' وأيضاً فيها ذكر القتال؟",
+            options: ["الأنفال", "التوبة", "الحديد", "الحشر"],
+            correct: 1,
+          },
+        ],
+      };
+
+      let currentLevel = "easy";
+      let currentQuestions = [];
+      let currentIndex = 0;
+      let score = 0;
+      let userAnswers = [];
+      let answerLocked = false;
+
+      // عناصر DOM للمسابقة
+      const levelSelector = document.getElementById("levelSelector");
+      const quizContainer = document.getElementById("quizContainer");
+      const quizTitle = document.getElementById("quizTitle");
+      const quizQuestion = document.getElementById("quizQuestion");
+      const quizOptions = document.getElementById("quizOptions");
+      const quizCounter = document.getElementById("quizCounter");
+      const quizProgress = document.getElementById("quizProgress");
+      const quizNext = document.getElementById("quizNext");
+      const quizResult = document.getElementById("quizResult");
+      const quizReset = document.getElementById("quizReset");
+      const backToLevels = document.getElementById("backToLevels");
+      const startQuizBtn = document.getElementById("startQuizBtn");
+
+      // اختيار المستوى
+      let selectedLevel = "easy";
+      document.querySelectorAll(".level-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".level-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedLevel = btn.dataset.level;
+        });
+      });
+
+      // بدء المسابقة
+      startQuizBtn.addEventListener("click", () => {
+        currentLevel = selectedLevel;
+        currentQuestions = [...questionsByLevel[currentLevel]];
+        currentIndex = 0;
+        score = 0;
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        answerLocked = false;
+
+        levelSelector.style.display = "none";
+        quizContainer.classList.add("active");
+
+        if (currentLevel === "easy")
+          quizTitle.textContent = "🌟 مسابقة القران - مستوى سهل (للأطفال)";
+        else if (currentLevel === "medium")
+          quizTitle.textContent = "⭐ مسابقة القران - مستوى متوسط";
+        else quizTitle.textContent = "🔥 مسابقة القران - مستوى صعب (للكبار)";
+
+        loadQuestion();
+      });
+
+      function loadQuestion() {
+        if (currentIndex >= currentQuestions.length) {
+          showResult();
+          return;
+        }
+
+        answerLocked = false;
+        const q = currentQuestions[currentIndex];
+        quizQuestion.innerHTML = `<strong>${q.text}</strong>`;
+        quizOptions.innerHTML = "";
+
+        q.options.forEach((opt, idx) => {
+          const optDiv = document.createElement("div");
+          optDiv.className = "option";
+          optDiv.innerHTML = `${String.fromCharCode(65 + idx)}. ${opt}`;
+          optDiv.onclick = () => selectAnswer(idx);
+          quizOptions.appendChild(optDiv);
+        });
+
+        updateProgress();
+        quizNext.disabled = false;
+      }
+
+      function selectAnswer(selected) {
+        if (answerLocked) return;
+
+        const q = currentQuestions[currentIndex];
+        const isCorrect = selected === q.correct;
+
+        if (isCorrect) {
+          score++;
+        }
+
+        userAnswers[currentIndex] = selected;
+        answerLocked = true;
+
+        const optionsDivs = document.querySelectorAll("#quizOptions .option");
+        optionsDivs.forEach((opt, idx) => {
+          opt.style.pointerEvents = "none";
+          if (idx === q.correct) {
+            opt.classList.add("correct-highlight");
+          }
+          if (idx === selected && idx !== q.correct) {
+            opt.classList.add("wrong-highlight");
+          }
+        });
+
+        if (isCorrect) {
+          quizQuestion.innerHTML = `<strong>${q.text}</strong><br><span style="color: #4CAF50;">✅ إجابة صحيحة!</span>`;
+        } else {
+          quizQuestion.innerHTML = `<strong>${q.text}</strong><br><span style="color: #f44336;">❌ إجابة خاطئة! الإجابة الصحيحة: ${q.options[q.correct]}</span>`;
+        }
+      }
+
+      function nextQuestion() {
+        if (!answerLocked && userAnswers[currentIndex] === null) {
+          return;
+        }
+        currentIndex++;
+        if (currentIndex < currentQuestions.length) {
+          loadQuestion();
+        } else {
+          showResult();
+        }
+      }
+
+      function showResult() {
+        const wrongAnswers = currentQuestions.length - score;
+        const percentage = (score / currentQuestions.length) * 100;
+        let message = "";
+        if (percentage >= 80) message = "🏆 ممتاز! حفظك الله وأعلى درجاتك 🏆";
+        else if (percentage >= 60) message = "👍 جيد جداً! واصل المذاكرة 👍";
+        else if (percentage >= 40) message = "📖 جيد! حاول مرة أخرى 📖";
+        else message = "💪 لا تيأس! استمر في التعلم وحاول مرة أخرى 💪";
+
+        quizResult.innerHTML = `
+            <div style="background:#2E7D32; color:white; padding:1.5rem; border-radius:15px;">
+                ✅ عدد الإجابات الصحيحة: ${score} / ${currentQuestions.length}<br>
+                ❌ عدد الإجابات الخاطئة: ${wrongAnswers}<br>
+                🎯 الدرجة النهائية: ${score} من ${currentQuestions.length}<br>
+                📊 النسبة المئوية: ${percentage}%<br>
+                ${message}
+            </div>
+        `;
+        quizNext.disabled = true;
+        document.getElementById("quizProgress").style.width = "100%";
+      }
+
+      function resetQuiz() {
+        currentIndex = 0;
+        score = 0;
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        answerLocked = false;
+        quizResult.innerHTML = "";
+        quizNext.disabled = false;
+        loadQuestion();
+      }
+
+      function backToSelection() {
+        levelSelector.style.display = "block";
+        quizContainer.classList.remove("active");
+        quizResult.innerHTML = "";
+      }
+
+      function updateProgress() {
+        const percent = (currentIndex / currentQuestions.length) * 100;
+        quizProgress.style.width = `${percent}%`;
+        quizCounter.innerHTML = `السؤال ${currentIndex + 1} / ${currentQuestions.length}`;
+      }
+
+      quizNext.addEventListener("click", nextQuestion);
+      quizReset.addEventListener("click", resetQuiz);
+      backToLevels.addEventListener("click", backToSelection);
+
+      // ==================== الوضع الليلي والنهاري ====================
+      const themeToggle = document.getElementById("themeToggle");
+      const body = document.body;
+      if (localStorage.getItem("theme") === "dark")
+        body.classList.add("dark-mode");
+      themeToggle.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+        localStorage.setItem(
+          "theme",
+          body.classList.contains("dark-mode") ? "dark" : "light",
+        );
+      });
+
+      // القائمة للموبايل
+      const menuIcon = document.getElementById("menuIcon");
+      const navLinksEl = document.getElementById("navLinks");
+      menuIcon.addEventListener("click", () =>
+        navLinksEl.classList.toggle("active"),
+      );
+
+      // التنقل السلس
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+            navLinksEl.classList.remove("active");
+          }
+        });
+      });
+
+      // نموذج الاتصال
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("شكراً لتواصلك معنا! سنرد عليك قريباً إن شاء الله");
+        e.target.reset();
+      });
+    </script>
+  </body>
+</html>
